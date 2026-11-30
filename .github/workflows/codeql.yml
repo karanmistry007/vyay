@@ -35,7 +35,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: github/codeql-action/init@v3
+      - uses: github/codeql-action/init@v4
         with:
           languages: javascript-typescript
           # security-and-quality adds maintainability rules on top of the security ones.
@@ -43,6 +43,6 @@ jobs:
 
       # No build step: Vite output is bundled and minified, which tells CodeQL less than the
       # source does. Analysing src/ directly is both faster and more precise.
-      - uses: github/codeql-action/analyze@v3
+      - uses: github/codeql-action/analyze@v4
         with:
           category: "/language:javascript-typescript"
